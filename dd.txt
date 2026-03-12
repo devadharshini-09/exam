@@ -1,0 +1,70 @@
+ci cd requirements pipeline must 
+pull code from github 
+build with jenkins 
+deploy the app
+
+
+
+
+
+
+git init
+git add .
+git commit -m "BMI calculator app"
+git branch -M main
+git remote add origin https://github.com/username/bmi-calculator.git
+git push -u origin main
+
+
+
+
+
+
+bmi-calculator
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Clone Repository') {
+            steps {
+                git 'https://github.com/username/bmi-calculator.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo "Building application..."
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo "Testing application..."
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo "Deploying application..."
+                sh '''
+                sudo cp -r * /var/www/html/
+                '''
+            }
+        }
+    }
+}
